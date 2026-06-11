@@ -4,12 +4,19 @@ import yaml
 import argparse
 from datetime import datetime
 import numpy as np
+from pathlib import Path
 
 parser = argparse.ArgumentParser(add_help=False)
 parser.add_argument("--config_file", "-c", type=str, default="config/infer_habitat.yaml")
 parser.add_argument('-s', '--scene', type=str, required=False)
 args, _ = parser.parse_known_args()
 config_file = args.config_file
+if not os.path.isabs(config_file):
+    utils_dir = Path(__file__).resolve().parent
+    explore_agent_root = utils_dir.parent
+    candidate = explore_agent_root / config_file
+    if candidate.exists():
+        config_file = str(candidate)
 
 class DictNamespace(argparse.Namespace):
     def __init__(self, **kwargs):
