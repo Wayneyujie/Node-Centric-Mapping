@@ -1,0 +1,37 @@
+scene_path: null
+semantic_scene_path: null
+output_dir: ./outputs/hm3d_memory_debug
+route_path: ./hm3d_memory_pipeline/routes/example_route.json
+
+camera:
+  width: 640
+  height: 480
+  hfov: 120
+  sensor_height: 0.45
+  use_fisheye: false
+
+sensors:
+  rgb: true
+  depth: true
+  semantic: false
+
+motion:
+  step_size: 0.25
+  turn_angle_deg: 15
+  max_steps: 500
+
+node_generation:
+  min_dist_between_nodes: 1.5
+  min_yaw_change_deg: 45
+  semantic_change_threshold: 0.5
+  enable_distance_trigger: true
+  enable_turn_trigger: true
+  enable_semantic_trigger: false
+  enable_visual_change_trigger: true
+  visual_change_threshold: 0.35
+  visual_feature_method: "rgb_histogram"
+
+bev:
+  meters_per_pixel: 0.05
+  draw_trajectory: true
+  draw_nodes: true

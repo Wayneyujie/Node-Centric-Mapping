@@ -1,0 +1,14 @@
+{
+  "scene_id": "debug_scene",
+  "floor_id": 0,
+  "route_type": "waypoints",
+  "start_pose": {
+    "position": [0.0, 0.0, 0.0],
+    "yaw": 0.0
+  },
+  "waypoints": [
+    {"position": [1.0, 0.0, 0.0], "yaw": 0.0},
+    {"position": [2.0, 0.0, 0.0], "yaw": 0.0},
+    {"position": [2.0, 0.0, 1.0], "yaw": 1.57}
+  ]
+}
